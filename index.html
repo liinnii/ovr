@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Занятие: окислитель и восстановитель</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Yeseva+One&display=swap"><style>
+:root{--honeydew:#E6F5E2;--celadon:#A4E3A4;--lime:#B4D44D;--fern:#337738;--khaki:#282900;--bg:#fff;--paper:#fff;--mist:#F1F9EF;--ink:#282900;--soft:#4B5530;--line:rgba(40,41,0,.16);--on-fern:#F3FBF0;--bad:#B4472F;--bad-soft:#F8DED7;--ok-soft:#D3F0CD;--pc:#B4472F;--ec:#337738;--fd:'Yeseva One',Georgia,serif;--fb:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--fb);overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--fern);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:999px;border:2px solid var(--fern);background:var(--fern);color:var(--on-fern);font:600 .95rem/1.2 var(--fb);cursor:pointer;transition:background .2s}
+.btn:hover:not(:disabled){background:var(--khaki);border-color:var(--khaki)}
+.btn.ghost{background:transparent;color:var(--fern)}.btn.ghost:hover:not(:disabled){color:var(--on-fern);background:var(--fern);border-color:var(--fern)}
+.btn:disabled{opacity:.45;cursor:default}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:13px;background:var(--fern);color:var(--lime);display:grid;place-items:center;font:1.1rem var(--fd);flex:none}
+.bst{flex:1 1 10rem;min-width:0;font-weight:600;font-size:.95rem;line-height:1.3}.bst small{display:block;color:var(--soft);font-weight:500;font-size:.78rem}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem}.clock.over{color:var(--bad)}
+.hero{padding-block:20px 40px}
+.panel{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:var(--mist)}
+.panel::before{content:"";position:absolute;z-index:-1;inset:-30% -25% -30% 30%;background:conic-gradient(from 210deg at 40% 55%,#A4E3A4,#E6F5E2 16%,#B4D44D 36%,#A4E3A4 54%,#337738 72%,#A4E3A4 88%);filter:blur(50px);opacity:.3}
+.hg{display:grid;gap:32px;padding:clamp(22px,5vw,56px)}
+@media(min-width:900px){.hg{grid-template-columns:1.1fr .9fr;align-items:center}}
+h1{font:400 clamp(2.2rem,6vw,4rem)/1.05 var(--fd);margin-bottom:16px;text-wrap:balance}
+.meta{font-weight:600;margin-bottom:14px}
+.facts{display:grid;gap:8px;margin-bottom:22px}.facts li{padding-left:26px;position:relative;font-weight:500}
+.facts li::before{content:"✦";position:absolute;left:0;color:var(--fern)}
+.lab{background:var(--khaki);color:var(--celadon);border-radius:28px;padding:clamp(14px,3vw,24px);display:grid;gap:8px;position:relative;overflow:hidden}
+.lab::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(180,212,77,.22),transparent);pointer-events:none}
+.lab svg{width:100%;height:auto;display:block;max-height:420px}
+.lab .cap{font:400 1.25rem/1.3 var(--fd);color:#E6F5E2;text-align:center}.lab .cap span{color:var(--lime)}
+.agenda{display:grid;gap:8px;max-width:34rem}
+.agenda a{display:grid;grid-template-columns:5rem 1fr;gap:10px;padding:9px 14px;border-radius:14px;background:var(--paper);color:inherit;text-decoration:none;font-weight:500;border:1px solid var(--line)}
+.agenda a:hover{background:var(--celadon)}.agenda b{color:var(--fern);font-variant-numeric:tabular-nums}
+.stage{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line);background:#fff}
+.sg{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:0 28px}
+.mins{font:400 1.7rem/1.1 var(--fd);color:var(--fern)}.mins small{display:block;font:600 .75rem var(--fb);color:var(--soft);margin-top:4px}
+.stage.now .mins{color:var(--ink);background:var(--lime);border-radius:14px;padding:8px 12px;align-self:start;width:fit-content}
+.body{display:grid;gap:18px;align-content:start;min-width:0}
+h2{font:400 clamp(1.8rem,4.2vw,2.7rem)/1.1 var(--fd);text-wrap:balance}
+.lead{max-width:40rem;color:var(--soft)}.note{font-size:.95rem;color:var(--soft);max-width:40rem}
+.tt{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fern)}
+.card{background:var(--bg);border-radius:24px;padding:20px;display:grid;gap:12px;border:1px solid var(--line);min-width:0}
+.card h3{font:400 1.4rem/1.2 var(--fd)}
+.card h3 small{display:block;font:600 .82rem var(--fb);color:var(--fern);margin-bottom:4px}
+.key{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:.95rem}
+.ask{background:var(--celadon);border-radius:20px;padding:14px 18px;max-width:40rem}.ask .tt{color:var(--khaki)}
+.warn{background:var(--bad-soft);border-radius:16px;padding:12px 16px;font-size:.95rem}.warn .tt{color:var(--bad)}
+.dt{border:1px solid var(--line);border-radius:14px;padding:10px 16px;background:#fff;font-size:.95rem}.dt summary{cursor:pointer;color:var(--fern);font-weight:600}.dt p{margin-top:8px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:.97rem}
+.tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--mist);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fern)}
+.tbl tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .95rem var(--fb);padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:inherit;cursor:pointer;min-width:2.6rem}
+.chip:hover{border-color:var(--fern)}.chip[aria-pressed=true]{background:var(--fern);border-color:var(--fern);color:var(--on-fern);font-weight:600}
+.stagegrid{display:grid;gap:20px;align-items:start}
+@media(min-width:900px){.stagegrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.canvas{background:var(--mist);border:1px solid var(--line);border-radius:28px;padding:10px}
+.canvas svg{width:100%;height:auto;display:block}
+.nums{display:grid;gap:8px}
+.num{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:7px 12px;border-radius:14px;background:var(--mist);font-size:.95rem}
+.num b{font:400 1.5rem/1 var(--fd);min-width:2.4rem;text-align:right;color:var(--fern)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;cursor:pointer;font:inherit;padding:11px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:inherit;width:100%}
+.opt:hover:not(:disabled){border-color:var(--fern)}.opt[aria-pressed=true]{border-color:var(--fern);background:var(--ok-soft)}
+.opt.ok,.opt.ok[aria-pressed=true]{border-color:var(--fern);background:var(--ok-soft);font-weight:600}
+.opt.no,.opt.no[aria-pressed=true]{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600}
+.q{background:#fff;border-radius:24px;padding:20px;display:grid;gap:12px;border:1px solid var(--line)}
+.q.bad{border-color:var(--bad)}
+.q h3{font:600 1.1rem/1.35 var(--fb)}.q h3 small{display:block;color:var(--fern);font-weight:600;font-size:.82rem;margin-bottom:4px}
+.q details{font-size:.95rem}.q summary{cursor:pointer;color:var(--fern);font-weight:600}.q details p{margin-top:8px}
+.q.bad details{background:var(--bad-soft);border-radius:14px;padding:12px 16px}.q.bad summary{color:var(--bad)}
+.rows{display:grid;gap:10px}.sc{font-weight:700}
+.res{background:var(--lime);color:var(--khaki);border-radius:24px;padding:18px 22px;font:400 1.4rem/1.3 var(--fd)}
+.hw{background:var(--fern);color:var(--on-fern);border-radius:24px;padding:24px;display:grid;gap:12px;max-width:44rem}
+.hw h3{font:400 1.6rem/1.2 var(--fd)}.hw .tt{color:var(--lime)}.hw p{font-size:1.05rem}
+.hw ol{display:grid;gap:8px}.hw li{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.12);font-size:1.02rem}
+.hw .btn{background:var(--lime);border-color:var(--lime);color:var(--khaki)}.hw .btn:hover:not(:disabled){background:var(--celadon);border-color:var(--celadon)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hw .note{color:var(--celadon)}
+footer{background:var(--khaki);color:var(--celadon);padding:22px 0 30px;font-size:.92rem}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+@media(max-width:720px){.sg{grid-template-columns:minmax(0,1fr);gap:12px}.mins{display:flex;gap:10px;align-items:baseline}.mins small{margin:0}.top .btn{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+.trn{background:var(--mist);border:2px solid var(--fern)}
+.tqt{font:600 1.05rem/1.5 var(--fb);margin-bottom:10px}.tqt b{color:var(--fern)}
+.tfb{border-radius:16px;padding:12px 16px;font-size:.95rem;background:#fff;border:1px solid var(--line)}
+.tfb.ok{background:var(--ok-soft);border-color:var(--fern)}.tfb.no{background:var(--bad-soft);border-color:var(--bad)}.tfb.no b{color:var(--bad)}
+.trn .chips .chip{font-size:.88rem}.trn .opt{font-size:.97rem}
+.trn .tbl{background:#fff}
+.easy{background:#F6F9DC;border:2px dashed var(--lime);border-radius:20px;padding:14px 18px;max-width:44rem;display:grid;gap:6px;font-size:1.05rem}
+.easy .tt{color:var(--fern)}.easy b{color:var(--fern)}
+.eqb{font:400 clamp(1.3rem,4vw,2rem)/1.9 var(--fd);color:var(--ink);word-break:break-word;margin:6px 0 4px}
+.eqb sub{font-size:.58em;vertical-align:baseline;position:relative;top:.28em;line-height:0}
+.eqb sup{font-size:.58em;vertical-align:baseline;position:relative;top:-.5em;line-height:0}
+.eqb .ox,.ox{font:700 .5em var(--fb);position:relative;top:-1.35em;color:var(--bad);margin:0 .08em 0 .05em;letter-spacing:0}
+.eqb .gap{display:inline-block;min-width:1.4em;border-bottom:3px solid var(--fern);color:var(--fern);text-align:center}
+sub{line-height:0}
+.tbl td.okc{background:var(--ok-soft);color:var(--fern);font-weight:700}
+.tbl td.nok{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.big{font:400 clamp(1.6rem,5vw,2.4rem)/1.2 var(--fd);color:var(--fern)}
+.sc-t{font-size:1rem}
+
+.fm{font:400 1.25rem/1.6 var(--fd);color:var(--fern)}
+.hack{background:#F6F9DC;border:2px dashed var(--lime);border-radius:20px;padding:14px 18px;max-width:44rem;font-size:1.05rem}.hack .tt{color:var(--fern)}.hack b{color:var(--fern)}
+.nb{background:#fff;border:2px solid var(--fern);border-radius:20px;padding:14px 18px;max-width:44rem;font-size:1.05rem;display:grid;gap:4px;}.nb .tt{color:var(--fern)}.nb p{line-height:1.5}
+.tet{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);border:2px solid var(--fern);border-radius:20px;background:#fff repeating-linear-gradient(transparent 0 31px,rgba(51,119,56,.16) 31px 32px);overflow:hidden;max-width:44rem}
+.tet .l{padding:8px 16px;border-right:2px solid #D9534F}.tet .r{padding:8px 16px;min-width:0}
+.tet .hd{font:400 1.1rem/32px var(--fd);color:var(--fern);display:block}.tet p{line-height:32px;margin:0;font-size:1.02rem}
+.tet input,.tet select{font:inherit;border:0;border-bottom:2px solid var(--fern);background:#F6F9DC;text-align:center;padding:0 6px;border-radius:6px 6px 0 0;color:var(--ink);max-width:100%}.tet input{width:5.2rem}
+.tet .okf{border-bottom-color:var(--fern);background:var(--ok-soft)}.tet .nof{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.tcap{font-weight:600;color:var(--fern)}
+@media(max-width:720px){.tet{grid-template-columns:minmax(0,1fr)}.tet .l{border-right:0;border-bottom:2px solid #D9534F}}
+
+.row{font:400 clamp(1.1rem,3.6vw,1.6rem)/1.5 var(--fd);color:var(--fern);display:flex;flex-wrap:wrap;gap:4px 14px}.row span.h{color:var(--bad)}
+.step{opacity:.0;transform:translateY(8px);transition:.4s}.step.in{opacity:1;transform:none}
+.eqf{font:400 1.2rem/1.6 var(--fd);color:var(--ink);word-break:break-word}
+.hwl li{counter-increment:h}.eqq{font:400 1.25rem/1.4 var(--fd)}
+.flow{display:grid;gap:10px}@media(min-width:760px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fl{background:var(--fern);color:var(--on-fern);border-radius:20px;padding:14px 16px;position:relative;font-size:.95rem}.fl b{display:block;font:400 1.15rem/1.2 var(--fd);color:var(--lime);margin-bottom:4px}
+@media(min-width:760px){.fl:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:2;font-size:1.4rem;color:var(--fern);background:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;line-height:1}}
+.sch{font:400 1.15rem/1.5 var(--fd);color:var(--fern)}.sch small{display:block;font:500 .85rem var(--fb);color:var(--soft)}
+.chip.ok{border-color:var(--fern);background:var(--ok-soft);font-weight:600}.chip.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600}
+.trn .tt{display:block;margin-top:6px}
+.nbk{position:relative;background-color:#fff;background-image:linear-gradient(rgba(70,110,200,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,200,.22) 1px,transparent 1px);background-size:28px 28px;border:2px solid var(--fern);border-radius:20px;padding:14px 18px 14px 50px;max-width:46rem;font:500 1.55rem/28px 'Caveat','Marck Script',cursive;color:#1d3a8f;overflow-x:auto}
+.nbk::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:#D9534F;opacity:.75}
+.nbk .ln{white-space:nowrap;height:28px}.nbk .hd{font-weight:700;color:var(--fern)}
+.nbk .fin{font-size:1.8rem;font-weight:700;text-decoration:underline;text-decoration-color:#D9534F;text-underline-offset:4px}
+.nbk .bal{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);grid-auto-rows:28px;column-gap:14px;white-space:nowrap}
+.nbk .mid{grid-row:1/3;grid-column:2;display:grid;place-items:center;border-left:2px solid #1d3a8f;border-right:2px solid #1d3a8f;padding:0 14px;font-weight:700}
+.nbk .mul{color:#C0392B;font-weight:700}.nbk .rl{font-size:1.15rem;color:var(--fern)}
+.nbk sup,.nbk sub{font-size:.62em;line-height:0;position:relative;vertical-align:baseline}.nbk sup{top:-.55em}.nbk sub{top:.3em}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap"></head><body>
+<div class="top"><div class="wrap">
+  <div class="mark">Хм</div>
+  <div class="bst"><small>Сейчас</small><span id="bs">Занятие не начато</span></div>
+  <div class="clock" id="clock">00:00 / 60:00</div>
+  <button class="btn" id="tg" type="button">Старт</button>
+  <button class="btn ghost" id="rs" type="button">Сначала</button>
+</div></div>
+
+<header class="wrap hero"><div class="panel"><div class="hg">
+  <div>
+    <p class="meta">Химия · ОГЭ · окислительно-восстановительные реакции</p>
+    <h1>Окислитель и восстановитель</h1>
+    <p class="meta">Степень окисления · отдача и приём электронов · электронный баланс · 60 минут</p>
+    <ul class="facts">
+      <li>Идём от простого к сложному: сначала степени окисления, потом электроны</li>
+      <li>Два разбора кнопкой «Дальше»: Zn + CuSO₄ и электронный баланс Al + O₂</li>
+      <li>Тренажёр: в каждой реакции выбери окислитель и восстановитель</li>
+      <li>В конце три вопроса по подтеме «Окислитель и восстановитель»</li>
+      <li>Домашнее задание на 10 минут: конспект и 4 задания</li>
+    </ul>
+    <ol class="agenda">
+      <li><a href="#s1"><b>0–5′</b><span>Настройка и цель</span></a></li>
+      <li><a href="#s2"><b>5–15′</b><span>Степень окисления</span></a></li>
+      <li><a href="#s3"><b>15–25′</b><span>Окислитель и восстановитель</span></a></li>
+      <li><a href="#s4"><b>25–37′</b><span>Электронный баланс</span></a></li>
+      <li><a href="#s5"><b>37–47′</b><span>Тренажёр: кто есть кто</span></a></li>
+      <li><a href="#s6"><b>47–55′</b><span>Три вопроса по подтеме</span></a></li>
+      <li><a href="#s7"><b>55–60′</b><span>Домашнее задание</span></a></li>
+    </ol>
+  </div>
+  <div class="lab">
+    <svg viewBox="0 0 400 220" role="img" aria-label="Схема: восстановитель отдаёт электроны окислителю">
+      <rect x="14" y="70" width="110" height="80" rx="20" fill="#337738"/><rect x="276" y="70" width="110" height="80" rx="20" fill="#B4D44D"/>
+      <text x="69" y="122" text-anchor="middle" font-size="30" fill="#E6F5E2" font-family="Yeseva One,Georgia,serif">Red</text>
+      <text x="331" y="122" text-anchor="middle" font-size="30" fill="#282900" font-family="Yeseva One,Georgia,serif">Ox</text>
+      <line x1="140" y1="110" x2="250" y2="110" stroke="#B4D44D" stroke-width="6" stroke-linecap="round"/><polygon points="262,110 242,98 242,122" fill="#B4D44D"/>
+      <text x="195" y="88" text-anchor="middle" font-size="22" fill="#A4E3A4" font-family="Onest,sans-serif">e⁻</text>
+      <text x="69" y="178" text-anchor="middle" font-size="15" fill="#A4E3A4" font-family="Onest,sans-serif">отдаёт</text>
+      <text x="331" y="178" text-anchor="middle" font-size="15" fill="#A4E3A4" font-family="Onest,sans-serif">принимает</text>
+    </svg>
+    <p class="cap">Электроны идут <span>от восстановителя к окислителю</span></p>
+  </div>
+</div></div></header>
+
+<main>
+<section class="stage" id="s1" data-start="0" data-name="Настройка и цель"><div class="wrap sg">
+  <div class="mins">0–5′<small>минут</small></div>
+  <div class="body">
+    <h2>Настройка и цель</h2>
+    <p class="lead">Одна идея на всё занятие: в окислительно-восстановительной реакции электроны переходят от одного вещества к другому. К концу занятия ученик ставит степени окисления, находит окислитель и восстановитель и составляет электронный баланс.</p>
+    <div class="hack"><span class="tt">Лайфхак</span><p>Не учи названия наизусть, а смотри на <b>степень окисления</b>: выросла, значит электроны отданы; упала, значит приняты.</p></div>
+    <div class="easy"><span class="tt">Простыми словами</span><p>Реакция похожа на передачу мяча. Один отдаёт электроны, другой их забирает. Сколько отдали, столько и приняли: потерять электроны в никуда нельзя.</p></div>
+    <div class="ask"><span class="tt">Спросить ученика</span><p>Что такое степень окисления и как её находят? Где в реакциях вы раньше встречали слова «окислитель» и «восстановитель»?</p></div>
+    <details class="dt"><summary>Ответы для репетитора</summary><p>Часто путают степень окисления и валентность или не помнят правила для H и O. Запишите, что именно вызывает затруднение, и задержитесь на этом в блоке 5–15′.</p></details>
+  </div>
+</div></section>
+
+<section class="stage" id="s2" data-start="5" data-name="Степень окисления"><div class="wrap sg">
+  <div class="mins">5–15′<small>минут</small></div>
+  <div class="body">
+    <h2>Степень окисления</h2>
+    <p class="lead">Условный заряд атома в веществе. Его пишут над элементом со знаком впереди: +2, −1, 0.</p>
+    <div class="card"><div class="scroll"><table class="tbl">
+      <tr><th>Где</th><th>Степень окисления</th><th>Пример</th></tr>
+      <tr><td><b>Простое вещество</b></td><td>0</td><td>Na, O₂, Cl₂, Fe</td></tr>
+      <tr><td><b>Водород</b></td><td>+1 (в гидридах −1)</td><td>H₂O, HCl; NaH</td></tr>
+      <tr><td><b>Кислород</b></td><td>−2 (в пероксидах −1)</td><td>H₂O, CO₂, MgO</td></tr>
+      <tr><td><b>Металлы главных подгрупп</b></td><td>+1, +2, +3 по номеру группы</td><td>Na⁺¹, Ca⁺², Al⁺³</td></tr>
+      <tr><td><b>Сумма в веществе</b></td><td>0 в молекуле, заряд в ионе</td><td>SO₄²⁻: S + 4·(−2) = −2</td></tr>
+    </table></div></div>
+    <div class="card"><h3><small>Пример</small>Степень окисления серы в H₂SO₄</h3>
+      <p class="eqb">H<span class="ox">+1</span><sub>2</sub>S<span class="ox">x</span>O<span class="ox">−2</span><sub>4</sub></p>
+      <p>2·(+1) + x + 4·(−2) = 0, значит x = <b>+6</b>.</p></div>
+    <div class="hack"><span class="tt">Лайфхак</span><p>Известные пишем сразу, неизвестную обозначаем x, сумму приравниваем к нулю. Так считается любая формула.</p></div>
+    <div class="warn"><span class="tt">Частая ошибка</span><p>Степень окисления пишут «знак, потом число»: +2. Заряд иона наоборот: Cu²⁺. Ещё: у простых веществ она 0, даже у O₂ и Cl₂.</p></div>
+    <div class="ask"><span class="tt">Спросить ученика</span><p>Найди степень окисления: 1) S в SO₂; 2) Mn в KMnO₄; 3) N в NH₃; 4) Cl в Cl₂.</p></div>
+    <details class="dt"><summary>Ответы для репетитора</summary><p>1) +4; 2) +7 (+1 + x − 8 = 0); 3) −3 (x + 3 = 0); 4) 0, простое вещество. Если ошибка, требуйте записать уравнение суммы.</p></details>
+  </div>
+</div></section>
+
+<section class="stage" id="s3" data-start="15" data-name="Окислитель и восстановитель"><div class="wrap sg">
+  <div class="mins">15–25′<small>минут</small></div>
+  <div class="body">
+    <h2>Окислитель и восстановитель</h2>
+    <p class="lead">Сравниваем степени окисления до и после реакции: у кого изменилась, тот и участвует в переносе электронов.</p>
+    <div class="card"><div class="scroll"><table class="tbl">
+      <tr><th></th><th>Восстановитель</th><th>Окислитель</th></tr>
+      <tr><td><b>Электроны</b></td><td>отдаёт</td><td>принимает</td></tr>
+      <tr><td><b>Степень окисления</b></td><td>повышается</td><td>понижается</td></tr>
+      <tr><td><b>Сам он</b></td><td>окисляется</td><td>восстанавливается</td></tr>
+      <tr><td><b>Пример</b></td><td>Zn⁰ − 2e → Zn⁺²</td><td>Cu⁺² + 2e → Cu⁰</td></tr>
+    </table></div></div>
+    <div class="card trn">
+      <h3><small>Пример</small>Zn + CuSO₄ → ZnSO₄ + Cu</h3>
+      <div class="nums" id="st1"></div>
+      <div class="btns"><button class="btn" id="nx1" type="button">Дальше</button><button class="btn ghost" id="rst1" type="button">Сначала</button></div>
+    </div>
+    <div class="hack"><span class="tt">Лайфхак</span><p>Степень окисления <b>выросла</b> (0 → +2): электроны ушли, это восстановитель. <b>Упала</b> (+2 → 0): электроны пришли, это окислитель.</p></div>
+    <div class="warn"><span class="tt">Частая ошибка</span><p>Названия «наоборот»: восстановитель сам окисляется, а окислитель сам восстанавливается. Окислитель и восстановитель называют вещество, а окисление и восстановление относят к процессу.</p></div>
+    <div class="ask"><span class="tt">Спросить ученика</span><p>Для реакции Mg + 2HCl → MgCl₂ + H₂ поставь степени окисления и назови окислитель и восстановитель.</p></div>
+    <details class="dt"><summary>Ответы для репетитора</summary><p>Mg⁰ → Mg⁺²: отдаёт 2e, Mg восстановитель. H⁺¹ → H₂⁰: принимает электроны, окислитель HCl (за счёт водорода). Если ученик называет Mg окислителем, вернитесь к таблице.</p></details>
+  </div>
+</div></section>
+
+<section class="stage" id="s4" data-start="25" data-name="Электронный баланс"><div class="wrap sg">
+  <div class="mins">25–37′<small>минут</small></div>
+  <div class="body">
+    <h2>Электронный баланс</h2>
+    <p class="lead">Метод расстановки коэффициентов: число отданных электронов должно равняться числу принятых. Разбираем Al + O₂ → Al₂O₃, нажимай «Дальше» после ответа ученика.</p>
+    <div class="flow">
+      <div class="fl"><b>1. Степени</b>Ставим у всех элементов, находим изменившиеся</div>
+      <div class="fl"><b>2. Электроны</b>Пишем, сколько отдал и принял атом (или молекула)</div>
+      <div class="fl"><b>3. НОК</b>Находим множители, чтобы электроны сравнялись</div>
+      <div class="fl"><b>4. Коэффициенты</b>Переносим в уравнение, проверяем по кислороду</div>
+    </div>
+    <div class="card trn">
+      <h3><small>Пример</small>Al + O₂ → Al₂O₃</h3>
+      <div class="nums" id="st2"></div>
+      <div class="btns"><button class="btn" id="nx2" type="button">Дальше</button><button class="btn ghost" id="rst2" type="button">Сначала</button></div>
+    </div>
+    <div class="card"><h3><small>Как пишут в тетради</small>Электронный баланс</h3><div class="nbk"><div class="ln hd">Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub></div><div class="ln">Al<sup>0</sup> + O<sub>2</sub><sup>0</sup> → Al<sub>2</sub><sup>+3</sup>O<sub>3</sub><sup>−2</sup></div><div class="bal"><div class="ln" style="grid-column:1;grid-row:1">Al<sup>0</sup> − 3e → Al<sup>+3</sup></div><div class="mul" style="grid-column:3;grid-row:1">4</div><div class="rl" style="grid-column:4;grid-row:1">восст.</div><div class="ln" style="grid-column:1;grid-row:2">O<sub>2</sub><sup>0</sup> + 4e → 2O<sup>−2</sup></div><div class="mul" style="grid-column:3;grid-row:2">3</div><div class="rl" style="grid-column:4;grid-row:2">окисл.</div><div class="mid">12</div></div><div class="ln fin">4Al + 3O<sub>2</sub> = 2Al<sub>2</sub>O<sub>3</sub></div></div><p class="note">Слева полуреакции, между чертами НОК электронов (12), справа множители (12 : 3 = 4 и 12 : 4 = 3). Множители становятся коэффициентами, остальное уравниваем по числу атомов.</p></div>
+    <div class="card"><h3><small>Как читать запись</small>Пять строк баланса</h3><div class="nums"><div class="num"><b>1</b><span>Первая строка: над каждым элементом степень окисления, смотрим, у кого она изменилась.</span></div><div class="num"><b>2</b><span>Две полуреакции: сколько электронов отдал (−e) и принял (+e). Считаем на всю группу атомов (восст. — восстановитель, окисл. — окислитель): O₂ это 4e, 2Fe это 6e.</span></div><div class="num"><b>3</b><span>Между двумя чертами НОК числа электронов.</span></div><div class="num"><b>4</b><span>Справа красным множитель: НОК ÷ число электронов в строке.</span></div><div class="num"><b>5</b><span>Внизу уравнение с коэффициентами. Проверка по атомам.</span></div></div></div>
+    <div class="card nbc" data-t="[&quot;Изменились Mg (0 → +2) и O (0 → −2).&quot;, &quot;Считаем электроны: Mg отдаёт 2e; O₂ принимает 4e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(2; 4) = &lt;b&gt;4&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 4 : 2 = &lt;b&gt;2&lt;/b&gt;; 4 : 4 = &lt;b&gt;1&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;2Mg + O&lt;sub&gt;2&lt;/sub&gt; = 2MgO&lt;/b&gt;. Проверка: по Mg: 2 и 2, по O: 2 и 2.&quot;]"><h3><small>Ещё пример · №1</small>Mg + O<sub>2</sub> → MgO</h3><div class="nbk stp"><div class="ln" data-s="1">Mg<sup>0</sup> + O<sub>2</sub><sup>0</sup> → Mg<sup>+2</sup>O<sup>−2</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">Mg<sup>0</sup> − 2e → Mg<sup>+2</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">2</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">O<sub>2</sub><sup>0</sup> + 4e → 2O<sup>−2</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">1</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">4</div></div><div class="ln fin" data-s="5">2Mg + O<sub>2</sub> = 2MgO</div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="card nbc" data-t="[&quot;Изменились Al (0 → +3) и S (0 → −2).&quot;, &quot;Считаем электроны: Al отдаёт 3e; S принимает 2e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(3; 2) = &lt;b&gt;6&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 6 : 3 = &lt;b&gt;2&lt;/b&gt;; 6 : 2 = &lt;b&gt;3&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;2Al + 3S = Al&lt;sub&gt;2&lt;/sub&gt;S&lt;sub&gt;3&lt;/sub&gt;&lt;/b&gt;. Проверка: по Al: 2 и 2, по S: 3 и 3.&quot;]"><h3><small>Ещё пример · №2</small>Al + S → Al<sub>2</sub>S<sub>3</sub></h3><div class="nbk stp"><div class="ln" data-s="1">Al<sup>0</sup> + S<sup>0</sup> → Al<sub>2</sub><sup>+3</sup>S<sub>3</sub><sup>−2</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">Al<sup>0</sup> − 3e → Al<sup>+3</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">2</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">S<sup>0</sup> + 2e → S<sup>−2</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">3</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">6</div></div><div class="ln fin" data-s="5">2Al + 3S = Al<sub>2</sub>S<sub>3</sub></div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="card nbc" data-t="[&quot;Изменились Zn (0 → +2) и H (+1 → 0). Хлор не меняется (−1), в баланс его не пишем.&quot;, &quot;Считаем электроны: Zn отдаёт 2e; 2H⁺¹ принимает 2e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(2; 2) = &lt;b&gt;2&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 2 : 2 = &lt;b&gt;1&lt;/b&gt;; 2 : 2 = &lt;b&gt;1&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;Zn + 2HCl = ZnCl&lt;sub&gt;2&lt;/sub&gt; + H&lt;sub&gt;2&lt;/sub&gt;&lt;/b&gt;. Проверка: по Zn: 1 и 1, по Cl: 2 и 2, по H: 2 и 2.&quot;]"><h3><small>Ещё пример · №3</small>Zn + HCl → ZnCl<sub>2</sub> + H<sub>2</sub></h3><div class="nbk stp"><div class="ln" data-s="1">Zn<sup>0</sup> + H<sup>+1</sup>Cl<sup>−1</sup> → Zn<sup>+2</sup>Cl<sub>2</sub><sup>−1</sup> + H<sub>2</sub><sup>0</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">Zn<sup>0</sup> − 2e → Zn<sup>+2</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">1</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">2H<sup>+1</sup> + 2e → H<sub>2</sub><sup>0</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">1</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">2</div></div><div class="ln fin" data-s="5">Zn + 2HCl = ZnCl<sub>2</sub> + H<sub>2</sub></div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="card nbc" data-t="[&quot;Изменились Fe (0 → +3) и Cl (0 → −1).&quot;, &quot;Считаем электроны: Fe отдаёт 3e; Cl₂ принимает 2e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(3; 2) = &lt;b&gt;6&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 6 : 3 = &lt;b&gt;2&lt;/b&gt;; 6 : 2 = &lt;b&gt;3&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;2Fe + 3Cl&lt;sub&gt;2&lt;/sub&gt; = 2FeCl&lt;sub&gt;3&lt;/sub&gt;&lt;/b&gt;. Проверка: по Fe: 2 и 2, по Cl: 6 и 6.&quot;]"><h3><small>Ещё пример · №4</small>Fe + Cl<sub>2</sub> → FeCl<sub>3</sub></h3><div class="nbk stp"><div class="ln" data-s="1">Fe<sup>0</sup> + Cl<sub>2</sub><sup>0</sup> → Fe<sup>+3</sup>Cl<sub>3</sub><sup>−1</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">Fe<sup>0</sup> − 3e → Fe<sup>+3</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">2</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">Cl<sub>2</sub><sup>0</sup> + 2e → 2Cl<sup>−1</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">3</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">6</div></div><div class="ln fin" data-s="5">2Fe + 3Cl<sub>2</sub> = 2FeCl<sub>3</sub></div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div>
+    <div class="easy"><span class="tt">Простыми словами</span><p>Как весы: на одной чаше электроны, которые отдали, на другой те, что приняли. Множители подбираем так, чтобы весы уравновесились.</p></div>
+    <div class="warn"><span class="tt">Частая ошибка</span><p>O₂ состоит из двух атомов, поэтому молекула принимает 4 электрона, а не 2. Считай электроны на то число атомов, которое стоит в формуле.</p></div>
+    <div class="ask"><span class="tt">Спросить ученика</span><p>Составь электронный баланс для реакции Mg + O₂ → MgO.</p></div>
+    <details class="dt"><summary>Ответы для репетитора</summary><p>Mg⁰ − 2e → Mg⁺²; O₂⁰ + 4e → 2O⁻². НОК = 4, множители 2 и 1. Итог: 2Mg + O₂ → 2MgO. Проверка по O: 2 и 2.</p></details>
+  </div>
+</div></section>
+
+<section class="stage" id="s5" data-start="37" data-name="Тренажёр"><div class="wrap sg">
+  <div class="mins">37–47′<small>минут</small></div>
+  <div class="body">
+    <h2>Тренажёр: кто есть кто</h2>
+    <p class="lead">В каждой реакции выбери окислитель и восстановитель. После проверки появятся изменения степеней окисления. Задания идут по кругу в случайном порядке.</p>
+    <div class="card trn" id="tr"></div>
+    <div class="ask"><span class="tt">Спросить ученика</span><p>Объясни вслух, по какому признаку ты выбрал окислитель: что произошло со степенью окисления?</p></div>
+  </div>
+</div></section>
+
+<section class="stage" id="s6" data-start="47" data-name="Три вопроса по подтеме"><div class="wrap sg">
+  <div class="mins">47–55′<small>минут</small></div>
+  <div class="body">
+    <h2>Три вопроса по подтеме</h2>
+    <p class="lead">Подтема: «Окислитель и восстановитель». Ученик отвечает сам, ошибка подсвечивается красным, разбор спрятан под вопросом.</p>
+    <div class="rows" id="qs"></div>
+    <p class="sc" id="sc">Отвечено: 0 из 3</p>
+    <div class="res" id="rs3" hidden></div>
+  </div>
+</div></section>
+
+<section class="stage" id="s7" data-start="55" data-name="Домашнее задание"><div class="wrap sg">
+  <div class="mins">55–60′<small>минут</small></div>
+  <div class="body">
+    <h2>Домашнее задание</h2>
+    <div class="hw">
+      <span class="tt">Домашнее задание · около 10 минут</span>
+      <h3>Конспект и 4 задания</h3>
+      <div>
+        <p id="hws">Прочитать конспект по подтеме «Окислитель и восстановитель» и решить 4 задания на степени окисления и электронный баланс; к каждой ошибке записать правило (около 10 мин).</p>
+        <ol id="hwl" style="margin-top:12px">
+          <li><b>1.</b> Поставить степени окисления: H₂S, SO₃, KClO₃, Fe₂O₃</li>
+          <li><b>2.</b> Fe + CuCl₂ → FeCl₂ + Cu: найти окислитель и восстановитель</li>
+          <li><b>3.</b> Электронный баланс: Al + S → Al₂S₃</li>
+          <li><b>4.</b> Электронный баланс: Fe₂O₃ + CO → Fe + CO₂</li>
+        </ol>
+      </div>
+      <div class="btns"><button class="btn" id="cp" type="button">Скопировать задание</button><span class="note" id="cm"></span></div>
+    </div>
+    <details class="dt"><summary>Конспект для чтения дома</summary>
+      <p><b>Степень окисления:</b> простое вещество 0; H +1; O −2; сумма в молекуле 0, в ионе равна заряду.</p>
+      <p><b>Восстановитель:</b> отдаёт электроны, степень окисления повышается, сам окисляется. <b>Окислитель:</b> принимает электроны, степень окисления понижается, сам восстанавливается.</p>
+      <p><b>Баланс:</b> 1) степени окисления; 2) электроны отдал и принял; 3) НОК и множители; 4) коэффициенты, проверка по кислороду.</p>
+    </details>
+    <details class="dt"><summary>Ответы к домашнему заданию для репетитора</summary>
+      <p><b>1.</b> H₂S: H +1, S −2; SO₃: S +6, O −2; KClO₃: K +1, Cl +5, O −2; Fe₂O₃: Fe +3, O −2.</p>
+      <p><b>2.</b> Fe⁰ − 2e → Fe⁺² (восстановитель); Cu⁺² + 2e → Cu⁰ (окислитель, CuCl₂).</p>
+      <p><b>3.</b> Al⁰ − 3e → Al⁺³ (×2); S⁰ + 2e → S⁻² (×3). 2Al + 3S → Al₂S₃.</p>
+      <p><b>4.</b> C⁺² − 2e → C⁺⁴ (×3); 2Fe⁺³ + 6e → 2Fe⁰ (×1). Fe₂O₃ + 3CO → 2Fe + 3CO₂.</p>
+    </details>
+    <div class="key"><span class="tt">В конце занятия</span><br>Ученик называет, что происходит с электронами и степенью окисления у окислителя и восстановителя, и перечисляет четыре шага электронного баланса.</div>
+  </div>
+</div></section>
+
+<section class="stage" id="s8"><div class="wrap sg">
+  <div class="mins">✎<small>тетрадь</small></div>
+  <div class="body">
+    <h2>Схема для тетради</h2>
+    <p class="lead">Эту страницу ученик переписывает или фотографирует после занятия.</p>
+    <div class="stagegrid">
+      <div class="card"><h3><small>Восстановитель</small>отдал, повысил</h3><p class="sch">Zn⁰ − 2e → Zn⁺²<small>сам окисляется</small></p></div>
+      <div class="card"><h3><small>Окислитель</small>принял, понизил</h3><p class="sch">Cu⁺² + 2e → Cu⁰<small>сам восстанавливается</small></p></div>
+    </div>
+    <div class="flow">
+      <div class="fl"><b>1. Степени</b>Ставим у всех, ищем изменившиеся</div>
+      <div class="fl"><b>2. Электроны</b>Отдал и принял</div>
+      <div class="fl"><b>3. НОК</b>Электронов поровну</div>
+      <div class="fl"><b>4. Коэффициенты</b>Проверка по O</div>
+    </div>
+    <div class="card"><h3><small>Образец записи</small>Электронный баланс</h3><div class="nbk"><div class="ln hd">Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub></div><div class="ln">Al<sup>0</sup> + O<sub>2</sub><sup>0</sup> → Al<sub>2</sub><sup>+3</sup>O<sub>3</sub><sup>−2</sup></div><div class="bal"><div class="ln" style="grid-column:1;grid-row:1">Al<sup>0</sup> − 3e → Al<sup>+3</sup></div><div class="mul" style="grid-column:3;grid-row:1">4</div><div class="rl" style="grid-column:4;grid-row:1">восст.</div><div class="ln" style="grid-column:1;grid-row:2">O<sub>2</sub><sup>0</sup> + 4e → 2O<sup>−2</sup></div><div class="mul" style="grid-column:3;grid-row:2">3</div><div class="rl" style="grid-column:4;grid-row:2">окисл.</div><div class="mid">12</div></div><div class="ln fin">4Al + 3O<sub>2</sub> = 2Al<sub>2</sub>O<sub>3</sub></div></div></div>
+    <div class="key"><span class="tt">Правила</span><br>простое вещество 0 · H +1 · O −2 · сумма в молекуле 0 · O₂ принимает 4e · названия «наоборот»: восстановитель окисляется</div>
+  </div>
+</div></section>
+<section class="stage" id="s9"><div class="wrap sg"><div class="mins">✎✎<small>образцы</small></div><div class="body"><h2>Ещё образцы записи в тетради</h2><p class="lead">Три более сложных разбора: хлор, который не меняется, два атома железа в формуле и вещество, которое и окисляется, и восстанавливается. Нажимай «Дальше», как в примерах выше.</p><div class="card nbc" data-t="[&quot;Изменились S (−2 → 0) и O (0 → −2). Водород остаётся +1.&quot;, &quot;Считаем электроны: S⁻² отдаёт 2e; O₂ принимает 4e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(2; 4) = &lt;b&gt;4&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 4 : 2 = &lt;b&gt;2&lt;/b&gt;; 4 : 4 = &lt;b&gt;1&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;2H&lt;sub&gt;2&lt;/sub&gt;S + O&lt;sub&gt;2&lt;/sub&gt; = 2S + 2H&lt;sub&gt;2&lt;/sub&gt;O&lt;/b&gt;. Проверка: по S: 2 и 2, по H: 4 и 4, по O: 2 и 2.&quot;]"><h3><small>Ещё пример · №5</small>H<sub>2</sub>S + O<sub>2</sub> → S + H<sub>2</sub>O</h3><div class="nbk stp"><div class="ln" data-s="1">H<sub>2</sub><sup>+1</sup>S<sup>−2</sup> + O<sub>2</sub><sup>0</sup> → S<sup>0</sup> + H<sub>2</sub><sup>+1</sup>O<sup>−2</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">S<sup>−2</sup> − 2e → S<sup>0</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">2</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">O<sub>2</sub><sup>0</sup> + 4e → 2O<sup>−2</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">1</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">4</div></div><div class="ln fin" data-s="5">2H<sub>2</sub>S + O<sub>2</sub> = 2S + 2H<sub>2</sub>O</div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="card nbc" data-t="[&quot;Изменились C (+2 → +4) и Fe (+3 → 0). В Fe₂O₃ два атома железа, считаем сразу оба.&quot;, &quot;Считаем электроны: C⁺² отдаёт 2e; 2Fe⁺³ принимает 6e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(2; 6) = &lt;b&gt;6&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 6 : 2 = &lt;b&gt;3&lt;/b&gt;; 6 : 6 = &lt;b&gt;1&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;Fe&lt;sub&gt;2&lt;/sub&gt;O&lt;sub&gt;3&lt;/sub&gt; + 3CO = 2Fe + 3CO&lt;sub&gt;2&lt;/sub&gt;&lt;/b&gt;. Проверка: по Fe: 2 и 2, по C: 3 и 3, по O: 3 + 3 = 6 и 6.&quot;]"><h3><small>Ещё пример · №6</small>Fe<sub>2</sub>O<sub>3</sub> + CO → Fe + CO<sub>2</sub></h3><div class="nbk stp"><div class="ln" data-s="1">Fe<sub>2</sub><sup>+3</sup>O<sub>3</sub><sup>−2</sup> + C<sup>+2</sup>O<sup>−2</sup> → Fe<sup>0</sup> + C<sup>+4</sup>O<sub>2</sub><sup>−2</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">C<sup>+2</sup> − 2e → C<sup>+4</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">3</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">восст.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">2Fe<sup>+3</sup> + 6e → 2Fe<sup>0</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">1</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">окисл.</div><div class="mid" data-s="3">6</div></div><div class="ln fin" data-s="5">Fe<sub>2</sub>O<sub>3</sub> + 3CO = 2Fe + 3CO<sub>2</sub></div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="card nbc" data-t="[&quot;Изменились Cl (+5 → −1) и O (−2 → 0). Одно вещество и окисляется, и восстанавливается.&quot;, &quot;Считаем электроны: Cl⁺⁵ принимает 6e; 2O⁻² отдаёт 4e. Отдаёт — восстановитель, принимает — окислитель.&quot;, &quot;НОК(6; 4) = &lt;b&gt;12&lt;/b&gt;. Пишем между двумя чертами.&quot;, &quot;Множители: 12 : 6 = &lt;b&gt;2&lt;/b&gt;; 12 : 4 = &lt;b&gt;3&lt;/b&gt;. Пишем справа.&quot;, &quot;Множители становятся коэффициентами: &lt;b&gt;2KClO&lt;sub&gt;3&lt;/sub&gt; = 2KCl + 3O&lt;sub&gt;2&lt;/sub&gt;&lt;/b&gt;. Проверка: по K: 2 и 2, по Cl: 2 и 2, по O: 6 и 6.&quot;]"><h3><small>Ещё пример · №7</small>KClO<sub>3</sub> → KCl + O<sub>2</sub></h3><div class="nbk stp"><div class="ln" data-s="1">K<sup>+1</sup>Cl<sup>+5</sup>O<sub>3</sub><sup>−2</sup> → K<sup>+1</sup>Cl<sup>−1</sup> + O<sub>2</sub><sup>0</sup></div><div class="bal"><div class="ln" data-s="2" style="grid-column:1;grid-row:1">Cl<sup>+5</sup> + 6e → Cl<sup>−1</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:1">2</div><div class="rl" data-s="2" style="grid-column:4;grid-row:1">окисл.</div><div class="ln" data-s="2" style="grid-column:1;grid-row:2">2O<sup>−2</sup> − 4e → O<sub>2</sub><sup>0</sup></div><div class="mul" data-s="4" style="grid-column:3;grid-row:2">3</div><div class="rl" data-s="2" style="grid-column:4;grid-row:2">восст.</div><div class="mid" data-s="3">12</div></div><div class="ln fin" data-s="5">2KClO<sub>3</sub> = 2KCl + 3O<sub>2</sub></div></div><div class="nums nex"></div><div class="btns"><button class="btn nxx" type="button">Дальше</button><button class="btn ghost rsx" type="button">Сначала</button></div></div><div class="ask"><span class="tt">Спросить ученика</span><p>Закрой решение и составь баланс для пары Fe + Cl₂ или H₂S + O₂, потом открой шаги и сверься.</p></div></div></div></section>
+</main>
+<footer><div class="wrap">Химия с Марией Семилетовой. Занятие по теме «Окислитель и восстановитель».</div></footer>
+<script>(function(){
+document.documentElement.classList.add('js');
+var $=function(i){return document.getElementById(i)},RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* пошаговые разборы */
+function stp(sid,nid,rid,S){var k=0,e=$(sid);function r(){e.innerHTML=S.slice(0,k).map(function(s){return '<div class="num step in"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');$(nid).disabled=k>=S.length}$(nid).onclick=function(){k++;r()};$(rid).onclick=function(){k=0;r()};r()}
+stp('st1','nx1','rst1',[['1','Ставим степени окисления: Zn⁰ + Cu⁺²SO₄ → Zn⁺²SO₄ + Cu⁰. У SO₄ заряд −2, поэтому медь +2.'],['2','Zn: 0 → +2, степень <b>повысилась</b>. Zn отдал 2e: <b>восстановитель</b>, сам окисляется.'],['3','Cu: +2 → 0, степень <b>понизилась</b>. Cu принял 2e: <b>окислитель</b> (CuSO₄), сам восстанавливается.'],['4','Проверка: отдано 2e, принято 2e. Электроны сошлись, баланс есть.']]);
+stp('st2','nx2','rst2',[['1','Степени окисления: Al⁰ + O₂⁰ → Al₂⁺³O₃⁻². Простые вещества имеют степень 0.'],['2','Al: 0 → +3, <b>отдаёт 3e</b>. Al⁰ − 3e → Al⁺³ (восстановитель).'],['3','O₂: в молекуле два атома, <b>принимает 4e</b>. O₂⁰ + 4e → 2O⁻² (окислитель).'],['4','НОК(3; 4) = 12. Множители: 12 : 3 = <b>4</b> для Al, 12 : 4 = <b>3</b> для O₂.'],['5','Переносим в уравнение: <b>4Al + 3O₂ → 2Al₂O₃</b>. Проверка по O: 6 и 6, по Al: 4 и 4.']]);
+/* тренажёр */
+var B=[
+['Zn + CuSO₄ → ZnSO₄ + Cu',['Zn','CuSO₄'],1,0,'Zn⁰ − 2e → Zn⁺²; Cu⁺² + 2e → Cu⁰'],
+['2Mg + O₂ → 2MgO',['Mg','O₂'],1,0,'Mg⁰ − 2e → Mg⁺²; O₂⁰ + 4e → 2O⁻²'],
+['H₂ + Cl₂ → 2HCl',['H₂','Cl₂'],1,0,'H⁰ − 1e → H⁺¹; Cl⁰ + 1e → Cl⁻¹'],
+['Fe + 2HCl → FeCl₂ + H₂',['Fe','HCl'],1,0,'Fe⁰ − 2e → Fe⁺²; 2H⁺¹ + 2e → H₂⁰'],
+['2Na + S → Na₂S',['Na','S'],1,0,'Na⁰ − 1e → Na⁺¹; S⁰ + 2e → S⁻²'],
+['CuO + H₂ → Cu + H₂O',['CuO','H₂'],0,1,'Cu⁺² + 2e → Cu⁰; H₂⁰ − 2e → 2H⁺¹'],
+['Fe₂O₃ + 3CO → 2Fe + 3CO₂',['Fe₂O₃','CO'],0,1,'Fe⁺³ + 3e → Fe⁰; C⁺² − 2e → C⁺⁴'],
+['2H₂S + O₂ → 2S + 2H₂O',['H₂S','O₂'],1,0,'S⁻² − 2e → S⁰; O₂⁰ + 4e → 2O⁻²']],tr=$('tr'),cur,po,pr,last=-1;
+function chips(id,r){return '<div class="chips" id="'+id+'">'+r.map(function(t,j){return '<button class="chip" type="button" aria-pressed="false" data-j="'+j+'">'+t+'</button>'}).join('')+'</div>'}
+function bind(id,f){$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;f(+b.dataset.j);[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}}
+function nw(){var i;do{i=Math.floor(Math.random()*B.length)}while(i===last);last=i;cur=B[i];po=null;pr=null;
+ tr.innerHTML='<h3><small>Тренажёр</small>Реакция</h3><p class="eqq">'+cur[0]+'</p><span class="tt">Окислитель</span>'+chips('c1',cur[1])+'<span class="tt">Восстановитель</span>'+chips('c2',cur[1])+'<div class="tfb" id="fb" hidden></div><div class="btns"><button class="btn" id="ck" type="button">Проверить</button><button class="btn ghost" id="nn" type="button">Новая реакция</button></div>';
+ bind('c1',function(j){po=j});bind('c2',function(j){pr=j});$('nn').onclick=nw;
+ $('ck').onclick=function(){var fb=$('fb');fb.hidden=false;if(po===null||pr===null){fb.className='tfb';fb.textContent='Выбери окислитель и восстановитель.';return}
+  var a=po===cur[2],b=pr===cur[3];fb.className='tfb '+(a&&b?'ok':'no');
+  [].forEach.call($('c1').children,function(x,j){x.classList.toggle('ok',j===cur[2]);x.classList.toggle('no',j===po&&!a)});
+  [].forEach.call($('c2').children,function(x,j){x.classList.toggle('ok',j===cur[3]);x.classList.toggle('no',j===pr&&!b)});
+  fb.innerHTML=(a&&b?'<b>Верно.</b> ':'<b>Есть ошибка.</b> '+(a?'':'Окислитель: '+cur[1][cur[2]]+'. ')+(b?'':'Восстановитель: '+cur[1][cur[3]]+'. ')+'Смотри, у кого степень выросла, а у кого упала. ')+'<p class="eqf">'+cur[4]+'</p>'}}
+nw();
+/* вопросы */
+var Q=[
+['Степень окисления','Какова степень окисления серы в H₂SO₄?',['−2','0','+4','+6'],3,'2·(+1) + x + 4·(−2) = 0, значит x = +6.'],
+['Окислитель','В реакции Fe + CuSO₄ → FeSO₄ + Cu окислителем является:',['Fe','CuSO₄','FeSO₄','Cu'],1,'Медь меняет степень окисления с +2 на 0: принимает электроны. Это окислитель, CuSO₄.'],
+['Процесс','Как называется переход S⁰ → S⁻²?',['окисление, атом отдаёт 2e','восстановление, атом принимает 2e','окисление, атом принимает 2e','восстановление, атом отдаёт 2e'],1,'Степень окисления понизилась: атом принял 2 электрона. Такой процесс называется восстановлением.']],ans=[],qs=$('qs');
+function nOk(){var c=0;Q.forEach(function(q,i){if(ans[i]===q[3])c++});return c}
+function nA(){return ans.filter(function(v){return v!==undefined}).length}
+function paint(i){var d=qs.children[i],w=ans[i]!==undefined&&ans[i]!==Q[i][3];d.querySelectorAll('.opt').forEach(function(o,j){o.setAttribute('aria-pressed',ans[i]===j?'true':'false');o.classList.toggle('ok',ans[i]!==undefined&&j===Q[i][3]);o.classList.toggle('no',ans[i]===j&&j!==Q[i][3])});d.classList.toggle('bad',w);var dt=d.querySelector('details');if(dt)dt.open=w}
+Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';d.innerHTML='<h3><small>Вопрос '+(i+1)+' · '+q[0]+'</small>'+q[1]+'</h3><div class="opts">'+q[2].map(function(o){return '<button class="opt" type="button" aria-pressed="false">'+o+'</button>'}).join('')+'</div><details><summary>Почему так</summary><p>'+q[4]+'</p></details>';qs.appendChild(d);d.querySelectorAll('.opt').forEach(function(o,j){o.onclick=function(){ans[i]=j;paint(i);score()}})});
+function score(){var n=nA(),ok=nOk();$('sc').textContent='Верно: '+ok+' из 3 · отвечено '+n;var r=$('rs3');if(n===3){r.hidden=false;r.textContent=ok===3?'Подтема усвоена: 3 из 3.':ok===2?'Почти: 2 из 3. Разобрать вопрос с ошибкой и записать правило.':'Результат '+ok+' из 3. Вернуться к степеням окисления и электронному балансу.'}else r.hidden=true}
+score();
+/* тетрадные разборы */
+[].forEach.call(document.querySelectorAll('.nbc'),function(c){var k=0,n=c.querySelector('.nbk'),ex=c.querySelector('.nex'),T=JSON.parse(c.dataset.t),nx=c.querySelector('.nxx'),rs=c.querySelector('.rsx');
+function r(){[].forEach.call(n.querySelectorAll('[data-s]'),function(e){e.classList.toggle('on',+e.dataset.s<=k)});ex.innerHTML=T.slice(0,k).map(function(s,i){return '<div class="num step in"><b>'+(i+1)+'</b><span>'+s+'</span></div>'}).join('');nx.disabled=k>=T.length}
+nx.onclick=function(){k++;r()};rs.onclick=function(){k=0;r()};r()});
+/* копирование */
+$('cp').onclick=function(){var t=$('hws').textContent.trim()+'\n\n'+[].map.call($('hwl').children,function(li){return li.textContent.trim()}).join('\n'),m=$('cm');function ok(){m.textContent='Скопировано'}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='Выделите текст вручную'}document.body.removeChild(a)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};
+/* появление */
+var rv=[].slice.call(document.querySelectorAll('.body>*'));rv.forEach(function(x){x.classList.add('rv')});
+if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});rv.forEach(function(x){io.observe(x)})}else rv.forEach(function(x){x.classList.add('in')});
+/* таймер */
+var T=3600,sec=0,run=false,iv=null,sg=[].slice.call(document.querySelectorAll('.stage[data-start]'));
+function pad(n){return(n<10?'0':'')+n}
+function tick(){var m=Math.floor(sec/60),c=$('clock');c.textContent=pad(m)+':'+pad(sec%60)+' / 60:00';c.classList.toggle('over',sec>T);var cu=null;sg.forEach(function(s){if(m>=+s.dataset.start)cu=s});sg.forEach(function(s){s.classList.toggle('now',run&&s===cu)});$('bs').textContent=(run||sec>0)&&cu?cu.dataset.name:'Занятие не начато'}
+$('tg').onclick=function(){run=!run;$('tg').textContent=run?'Пауза':(sec?'Продолжить':'Старт');if(run)iv=setInterval(function(){sec++;tick()},1000);else clearInterval(iv);tick()};
+$('rs').onclick=function(){run=false;clearInterval(iv);sec=0;$('tg').textContent='Старт';tick()};
+tick();
+})();
+</script></body></html>
